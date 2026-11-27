@@ -1,0 +1,22 @@
+﻿@model BEFIT.Models.TrainingSession
+
+@{
+    ViewData["Title"] = "Usuń sesję treningową";
+}
+
+<h1>Usuń sesję treningową</h1>
+<p class="text-danger">Czy na pewno chcesz usunąć tę sesję treningową?</p>
+
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.StartTime)</dt>
+    <dd class="col-sm-9">@Model.StartTime.ToString("yyyy-MM-dd HH:mm")</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.EndTime)</dt>
+    <dd class="col-sm-9">@Model.EndTime.ToString("yyyy-MM-dd HH:mm")</dd>
+</dl>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Usuń</button>
+    <a asp-action="Index" class="btn btn-secondary">Anuluj</a>
+</form>

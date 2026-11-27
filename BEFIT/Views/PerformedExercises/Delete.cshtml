@@ -1,0 +1,31 @@
+﻿@model BEFIT.Models.PerformedExercise
+
+@{
+    ViewData["Title"] = "Usuń wykonane ćwiczenie";
+}
+
+<h1>Usuń wykonane ćwiczenie</h1>
+<p class="text-danger">Czy na pewno chcesz usunąć ten wpis?</p>
+
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.TrainingSessionId)</dt>
+    <dd class="col-sm-9">@(Model.TrainingSession != null ? Model.TrainingSession.StartTime.ToString("yyyy-MM-dd HH:mm") : "-")</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.ExerciseTypeId)</dt>
+    <dd class="col-sm-9">@(Model.ExerciseType != null ? Model.ExerciseType.Name : "-")</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Weight)</dt>
+    <dd class="col-sm-9">@Model.Weight</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Sets)</dt>
+    <dd class="col-sm-9">@Model.Sets</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Reps)</dt>
+    <dd class="col-sm-9">@Model.Reps</dd>
+</dl>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Usuń</button>
+    <a asp-action="Index" class="btn btn-secondary">Anuluj</a>
+</form>

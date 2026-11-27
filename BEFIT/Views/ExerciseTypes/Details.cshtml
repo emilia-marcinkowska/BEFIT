@@ -1,0 +1,23 @@
+﻿@model BEFIT.Models.ExerciseType
+
+@{
+    ViewData["Title"] = "Szczegóły typu ćwiczenia";
+}
+
+<h1>Szczegóły typu ćwiczenia</h1>
+
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Name)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Name)</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Description)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Description)</dd>
+</dl>
+
+<div>
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edytuj</a>
+    }
+    <a asp-action="Index" class="btn btn-secondary">Powrót do listy</a>
+</div>

@@ -1,0 +1,56 @@
+﻿@model BEFIT.Models.PerformedExercise
+
+@{
+    ViewData["Title"] = "Edytuj wykonane ćwiczenie";
+}
+
+<h1>Edytuj wykonane ćwiczenie</h1>
+
+<form asp-action="Edit" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-3">
+        <label asp-for="TrainingSessionId" class="form-label"></label>
+        <select asp-for="TrainingSessionId" class="form-select" asp-items="ViewBag.TrainingSessionId"></select>
+        <small class="form-text text-muted">Wybierz swoją sesję treningową.</small>
+        <span asp-validation-for="TrainingSessionId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ExerciseTypeId" class="form-label"></label>
+        <select asp-for="ExerciseTypeId" class="form-select" asp-items="ViewBag.ExerciseTypeId"></select>
+        <small class="form-text text-muted">Wybierz typ ćwiczenia.</small>
+        <span asp-validation-for="ExerciseTypeId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Weight" class="form-label"></label>
+        <input asp-for="Weight" class="form-control" type="number" step="0.5" min="0" max="1000" />
+        <small class="form-text text-muted">Obciążenie w kilogramach.</small>
+        <span asp-validation-for="Weight" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Sets" class="form-label"></label>
+        <input asp-for="Sets" class="form-control" type="number" min="1" max="100" />
+        <small class="form-text text-muted">Liczba serii.</small>
+        <span asp-validation-for="Sets" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Reps" class="form-label"></label>
+        <input asp-for="Reps" class="form-control" type="number" min="1" max="500" />
+        <small class="form-text text-muted">Liczba powtórzeń w serii.</small>
+        <span asp-validation-for="Reps" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Zapisz zmiany</button>
+    <a asp-action="Index" class="btn btn-secondary">Anuluj</a>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

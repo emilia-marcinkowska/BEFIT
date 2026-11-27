@@ -1,0 +1,45 @@
+﻿@model IEnumerable<BEFIT.Controllers.ExerciseStatisticRow>
+
+@{
+    ViewData["Title"] = "Statystyki z ostatnich 4 tygodni";
+    var cutoffDate = ViewData["CutoffDate"] as DateTime?;
+}
+
+<h1>Statystyki z ostatnich 4 tygodni</h1>
+@if (cutoffDate != null)
+{
+    <p class="text-muted">Uwzględniono Twoje sesje treningowe od dnia: <strong>@cutoffDate.Value.ToString("yyyy-MM-dd HH:mm")</strong>.</p>
+}
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        Brak wykonanych ćwiczeń w sesjach treningowych z ostatnich 4 tygodni.
+    </div>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Typ ćwiczenia</th>
+                <th>Liczba wykonań</th>
+                <th>Łączna liczba powtórzeń</th>
+                <th>Przeciętne obciążenie (kg)</th>
+                <th>Maksymalne obciążenie (kg)</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var row in Model)
+            {
+                <tr>
+                    <td>@row.ExerciseTypeName</td>
+                    <td>@row.ExecutionCount</td>
+                    <td>@row.TotalReps</td>
+                    <td>@row.AverageWeight</td>
+                    <td>@row.MaxWeight</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

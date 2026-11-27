@@ -1,0 +1,20 @@
+﻿@model BEFIT.Models.TrainingSession
+
+@{
+    ViewData["Title"] = "Szczegóły sesji";
+}
+
+<h1>Szczegóły sesji treningowej</h1>
+
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.StartTime)</dt>
+    <dd class="col-sm-9">@Model.StartTime.ToString("yyyy-MM-dd HH:mm")</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.EndTime)</dt>
+    <dd class="col-sm-9">@Model.EndTime.ToString("yyyy-MM-dd HH:mm")</dd>
+</dl>
+
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edytuj</a>
+    <a asp-action="Index" class="btn btn-secondary">Powrót do listy</a>
+</div>
